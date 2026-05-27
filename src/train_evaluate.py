@@ -1,7 +1,3 @@
-"""
-Predictive Maintenance - Real CWRU Dataset Training
-"""
-
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -37,9 +33,7 @@ print("=" * 70)
 print("REAL CWRU DATASET - MODEL TRAINING")
 print("=" * 70)
 
-# ============================================================
 # STEP 1: LOAD DATA
-# ============================================================
 
 print("\n[1/7] Loading feature dataset...")
 
@@ -47,9 +41,7 @@ df = pd.read_csv("data/cwru_real_features.csv")
 
 print(df.head())
 
-# ============================================================
 # STEP 2: PREPARE FEATURES & LABELS
-# ============================================================
 
 print("\n[2/7] Preparing data...")
 
@@ -82,9 +74,7 @@ joblib.dump(scaler, "scaler.pkl")
 
 print("\nScaler saved")
 
-# ============================================================
 # STEP 3: TRAIN TEST SPLIT
-# ============================================================
 
 print("\n[3/7] Splitting dataset...")
 
@@ -99,9 +89,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 print(f"Train shape: {X_train.shape}")
 print(f"Test shape: {X_test.shape}")
 
-# ============================================================
 # STEP 4: HANDLE IMBALANCE
-# ============================================================
 
 print("\n[4/7] Applying SMOTE...")
 
@@ -114,9 +102,7 @@ X_train_balanced, y_train_balanced = smote.fit_resample(
 
 print("Balanced dataset created")
 
-# ============================================================
 # STEP 5: DEFINE MODELS
-# ============================================================
 
 print("\n[5/7] Training models...")
 
@@ -161,9 +147,7 @@ models = {
 results = {}
 trained_models = {}
 
-# ============================================================
 # STEP 6: TRAIN & EVALUATE
-# ============================================================
 
 for model_name, model in models.items():
 
@@ -219,9 +203,7 @@ for model_name, model in models.items():
 
     trained_models[model_name] = model
 
-# ============================================================
 # STEP 7: BEST MODEL
-# ============================================================
 
 print("\n[7/7] Selecting best model...")
 
@@ -240,9 +222,7 @@ joblib.dump(best_model, "best_model.pkl")
 
 print("Best model saved")
 
-# ============================================================
 # MODEL COMPARISON
-# ============================================================
 
 comparison_df = pd.DataFrame({
 
@@ -263,9 +243,7 @@ print(comparison_df)
 
 comparison_df.to_csv("model_comparison.csv")
 
-# ============================================================
 # VISUALIZATION
-# ============================================================
 
 # Model comparison plot
 plt.figure(figsize=(12, 6))
@@ -282,9 +260,7 @@ plt.savefig("model_comparison.png")
 
 print("\nSaved model comparison plot")
 
-# ============================================================
 # CONFUSION MATRIX FOR BEST MODEL
-# ============================================================
 
 best_cm = results[best_model_name]['cm']
 
@@ -310,9 +286,7 @@ plt.savefig("best_confusion_matrix.png")
 
 print("Saved confusion matrix")
 
-# ============================================================
 # FEATURE IMPORTANCE
-# ============================================================
 
 if best_model_name in ['Random Forest', 'XGBoost']:
 
